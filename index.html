@@ -22,7 +22,7 @@
     html { scroll-behavior: smooth; }
     body { margin: 0; padding: 0; }
     .tab-btn { transition: all 0.15s ease; }
-    .tab-btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: var(--primary-foreground) !important; border-color: var(--primary) !important; }
     .accordion-content { display: none; }
     .accordion-item.open .accordion-content { display: block; }
     .accordion-item.open .acc-chevron { transform: rotate(180deg); }
@@ -80,6 +80,7 @@
         <button data-tab="quiz" onclick="switchTab('quiz')" class="tab-btn px-2.5 py-1.5 rounded-md border border-[var(--border)] text-xs font-semibold whitespace-nowrap cursor-pointer">📝 Soru &amp; Sınav (300)</button>
         <button data-tab="cards" onclick="switchTab('cards')" class="tab-btn px-2.5 py-1.5 rounded-md border border-[var(--border)] text-xs font-semibold whitespace-nowrap cursor-pointer">⚡ Spot Kartlar (120)</button>
         <button data-tab="lab" onclick="switchTab('lab')" class="tab-btn px-2.5 py-1.5 rounded-md border border-[var(--border)] text-xs font-semibold whitespace-nowrap cursor-pointer">🧮 İnteraktif Araçlar</button>
+        <button data-tab="lastHour" onclick="switchTab('lastHour')" class="tab-btn px-2.5 py-1.5 rounded-md border border-[var(--error)] text-xs font-bold whitespace-nowrap cursor-pointer" style="color:var(--error);">⏱️ Son 1 Saat</button>
       </nav>
     </div>
   </header>
@@ -5174,7 +5175,9 @@ const STATE = {
   labPublic: false,
   epiA: 90, epiB: 40, epiC: 10, epiD: 360,
   accCount: 12, accDays: 180, accHours: 250000,
-  toxSearch: "", toxActive: "pb"
+  toxSearch: "", toxActive: "pb",
+  lastHourCat: "Tümü",
+  lastHourDone: []
 };
 
 let EXAM = { active: false, submitted: false, setNum: 1, label: "", qIds: [], answers: {}, current: 0, secondsLeft: 75 * 60, timer: null };
@@ -5206,6 +5209,7 @@ function loadState() {
       STATE.answered = saved.answered || {};
       STATE.wrongIds = saved.wrongIds || [];
       STATE.knownCards = saved.knownCards || [];
+      STATE.lastHourDone = saved.lastHourDone || [];
       if (saved.activeMod) STATE.activeMod = saved.activeMod;
       if (saved.tempo) STATE.tempo = saved.tempo;
       if (saved.examDate) STATE.examDate = saved.examDate;
@@ -5220,6 +5224,7 @@ function saveState() {
       answered: STATE.answered,
       wrongIds: STATE.wrongIds,
       knownCards: STATE.knownCards,
+      lastHourDone: STATE.lastHourDone,
       activeMod: STATE.activeMod,
       tempo: STATE.tempo,
       examDate: STATE.examDate
@@ -5300,6 +5305,7 @@ function render() {
   else if (STATE.tab === "quiz") root.innerHTML = renderQuiz();
   else if (STATE.tab === "cards") root.innerHTML = renderCards();
   else if (STATE.tab === "lab") root.innerHTML = renderLab();
+  else if (STATE.tab === "lastHour") root.innerHTML = renderLastHour();
 }
 
 // ============================================================
@@ -5328,6 +5334,7 @@ function renderRoadmap() {
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="openMod(${nextMod.day})" class="px-4 py-2.5 rounded-lg text-xs font-bold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground);">▶ Sıradaki: Modül ${nextMod.day}</button>
+            <button onclick="switchTab('lastHour')" class="px-3 py-2.5 rounded-lg text-xs font-bold border border-[var(--error)] bg-soft-err cursor-pointer" style="color:var(--error);">⏱️ Son 1 Saat Özeti</button>
             <button onclick="switchTab('flow')" class="px-3 py-2.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">🗺️ Akış Haritaları</button>
             <button onclick="switchTab('lab')" class="px-3 py-2.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">🧮 Hesaplayıcılar</button>
           </div>
@@ -6211,7 +6218,204 @@ function renderCards() {
 }
 
 // ============================================================
-// GLOBAL SEARCH (/) ACROSS ALL 9 TABS
+// TAB 10: SINAVDAN 1 SAAT ÖNCE — SALT EZBER & ALTIN TEKRAR
+// ============================================================
+const LAST_HOUR_BLOCKS = [
+  {
+    id: "guncel2026",
+    cat: "2026 Güncel",
+    badge: "🚨 EN KRİTİK · 2026 GÜNCEL",
+    tone: "err",
+    title: "2026 Mevzuat & Değişen Rakamlar (Doğrudan Soru Adayı)",
+    time: "~7 dk",
+    items: [
+      { k: "İSG Eğitim Tekrar Süresi (2026)", v: "Az / Tehlikeli / Çok Tehlikeli sınıfların HEPSİNDE 8 SAAT! (İlk işe giriş temel eğitimi ise 8 - 12 - 16 saat)." },
+      { k: "ÇASMER (Çalışan Sağlığı Merkezi)", v: "10'dan az çalışanı olan Az Tehlikeli işyerleri ile Kamu kurumları İSG hizmetini ÇASMER veya OSGB'den alabilir (eski 50 altı işveren muafiyeti kalktı)." },
+      { k: "Ağır ve Tehlikeli İşler", v: "6331 sayılı Kanun sonrası yürürlükte DEĞİL; yerine Tehlike Sınıfları Tebliği ve İşe Giriş/Periyodik Sağlık Muayenesi geçerlidir." },
+      { k: "İş Kazası & Meslek Hastalığı Bildirimi", v: "İşveren kazayı/meslek hastalığını öğrendikten sonra SGK'ya 3 İŞ GÜNÜ içinde bildirir. Sağlık hizmet sunucuları ise 10 GÜN içinde SGK'ya bildirir." },
+      { k: "İSG-KATİP Sözleşme & Fesih", v: "Atamalar İSG-KATİP üzerinden e-onay ile yapılır; sözleşme feshi 3 iş günü içinde sistemden bildirilir." },
+      { k: "Kurul Toplantı Çağrısı & Sekreter", v: "Kurul sekreteri İş Güvenliği Uzmanıdır (tam zamanlı İGU yoksa İK/personel/mali işler personeli). Çağrı toplantıdan en az 48 SAAT önce yapılır." }
+    ]
+  },
+  {
+    id: "sayilar",
+    cat: "Sayılar & Süreler",
+    badge: "🔢 SALT EZBER · SÜRELER & KOTA",
+    tone: "pri",
+    title: "6-4-2 | 5-3-1 | 3-2-1 Üçlüleri & İSG Çalışma Dakikaları",
+    time: "~10 dk",
+    items: [
+      { k: "Risk Değerlendirmesi & Acil Durum Planı", v: "Az: 6 yıl · Tehlikeli: 4 yıl · Çok Tehlikeli: 2 yıl (6-4-2)." },
+      { k: "Periyodik Sağlık Muayenesi", v: "Az: 5 yıl · Tehlikeli: 3 yıl · Çok Tehlikeli: 1 yıl (5-3-1). Özel gruplar (çocuk/genç/gebe/emziren): 6 AYDA 1. Gece postası: 2 YILDA 1." },
+      { k: "İSG Eğitim Tekrar Periyodu", v: "Az: 3 yıl · Tehlikeli: 2 yıl · Çok Tehlikeli: 1 yıl (3-2-1 · Hepsi 8 saat!). Tahliye tatbikatı: Yılda en az 1 kez." },
+      { k: "İşyeri Hekimi (İYH) Süre & Tam Zamanlı", v: "5 - 10 - 15 dk/çalışan/ay · Tam zamanlı sınırı: Az 2000 / Teh 1000 / Çok Teh 750 çalışan." },
+      { k: "İş Güvenliği Uzmanı (İGU) Süre & Tam Zamanlı", v: "10 - 20 - 40 dk/çalışan/ay · Tam zamanlı sınırı: Az 1000 / Teh 500 / Çok Teh 250 çalışan." },
+      { k: "Diğer Sağlık Personeli (DSP)", v: "Sadece Çok Tehlikeli (10+ çalışan): 10–49 → 10 dk, 50–249 → 15 dk, 250+ → 20 dk. (Tam zamanlı İYH varsa DSP zorunlu DEĞİL!)." },
+      { k: "Çalışan Temsilcisi Sayısı", v: "2–50 → 1 | 51–100 → 2 | 101–500 → 3 | 501–1000 → 4 | 1001–2000 → 5 | 2001+ → 6 temsilci." },
+      { k: "İlk Yardımcı & Destek Elemanı", v: "İlk yardımcı: Az Teh 20'de 1, Teh 15'te 1, Çok Teh 10'da 1. Yangın/Arama-Kurtarma destek elemanı: Az/Teh 50'de 1, Çok Teh 30'da 1." },
+      { k: "Kayıt Saklama Süreleri", v: "Kişisel sağlık dosyası: 15 YIL · Asbest, kanserojen/mutajen, biyolojik (Grup 3-4) ve radyasyon maruziyet kayıtları: 40 YIL!" },
+      { k: "Gece & Gebe/Emziren Sınırları", v: "Gece dönemi: 20:00–06:00, max 7,5 saat. Gebe/emziren: günde max 7,5 saat, doğumdan sonra 1 yıl gece yasağı, analık izni 8+8=16 hafta, süt izni 1,5 saat/gün." }
+    ]
+  },
+  {
+    id: "esik",
+    cat: "Sayılar & Süreler",
+    badge: "⚛️ FİZİKSEL & KİMYASAL EŞİKLER",
+    tone: "warn",
+    title: "Desibel, Titreşim, Asbest, Toz, Radyasyon & Termal Konfor",
+    time: "~8 dk",
+    items: [
+      { k: "Gürültü (8 saatlik LEX,8saat)", v: "En düşük eylem: 80 dB(A) (KKD hazırla) · En yüksek eylem: 85 dB(A) (KKD takmak ZORUNLU + işaretle) · Sınır değer: 87 dB(A) (kulak koruyucu DAHİL)." },
+      { k: "Gürültü Pik Basınç (Ppeak)", v: "80 dB karşılığı 112 Pa · 85 dB karşılığı 137 Pa · 87 dB sınır değeri 140 Pa." },
+      { k: "Titreşim (8 saatlik)", v: "El-kol: Eylem 2,5 m/s² / Sınır 5 m/s² (Beyaz parmak / Raynaud) · Tüm vücut: Eylem 0,5 m/s² / Sınır 1,15 m/s² (Lomber disk)." },
+      { k: "Asbest (Lif Sınır Değeri)", v: "8 saatlik TWA sınır değer: 0,1 lif/cm³. Beyaz=Krizotil, Mavi=Krosidolit (en kanserojen), Kahverengi=Amozit. Mezotelyoma + plevral plak." },
+      { k: "Toz & Silika (TWA)", v: "İnert toz: solunabilir 5 mg/m³, toplam 15 mg/m³ · Kristal silika (kuvars): 0,1 mg/m³ · Kömür tozu pnömokonyoz limiti: 5 mg/m³ (ülke bazlı mevzuatta solunabilir)." },
+      { k: "İyonlaştırıcı Radyasyon", v: "Radyasyon görevlisi: ardışık 5 yıl ort. 20 mSv/yıl (tek yıl max 50 mSv) · Halk / Gebe (karın yüzeyi): 1 mSv/yıl." },
+      { k: "Termal Konfor & Aydınlatma", v: "Masa başı: 20–24°C, Ağır iş: 16–19°C, Nem: %30–70, Hava akımı: ≤0,5 m/s. Büro aydınlatma: 500 lx, kaba iş 50–100 lx, hassas 1000+ lx." }
+    ]
+  },
+  {
+    id: "toksikoloji",
+    cat: "Toksikoloji & Antidot",
+    badge: "🧪 BİYOBELİRTEÇ & ANTİDOT",
+    tone: "ok",
+    title: "Ağır Metaller, Çözücüler, Gazlar & Hedef Organlar",
+    time: "~10 dk",
+    items: [
+      { k: "Kurşun (Pb)", v: "ALA-dehidrataz inhibisyonu → İdrarda ALA artar, kanda Çinko Protoporfirin (ZPP) artar. Bazofilik noktalanma, Burton çizgisi, düşük el (radial sinir). Antidot: EDTA / DMSA / BAL." },
+      { k: "Cıva (Hg)", v: "Eretizm (kişilik/huy değişimi), intansiyonel tremor, gingivostomatit, nefrotoksisite. Antidot: DMSA / DMPS / BAL." },
+      { k: "Benzen vs Toluen", v: "Benzen: İdrarda Trans-trans mukonik asit (ttMA) / S-fenilmerkaptürik asit → Kemik iliği aplazisi & AML lösemi! | Toluen: İdrarda Hippurik asit (lösemi YAPMAZ)." },
+      { k: "Karbonmonoksit (CO)", v: "Hb'ye O₂'den ~200–240 kat yüksek afinite (COHb). Tedavi: %100 O₂ (yarı ömür 4–5 sa → 60–90 dk) veya ağırda Hiperbarik O₂." },
+      { k: "Siyanür (HCN)", v: "Sitokrom a3 (oksidaz) inhibisyonu, laktik asidoz, acı badem kokusu. İlk tercih antidot: Hidroksokobalamin (B12a) veya Na-Tiyosülfat + Na-Nitrit." },
+      { k: "Organofosfat vs Karbamat", v: "AChE inhibisyonu (SLUDGE + nikotinik). Antidot: Atropin (sekresyon kurutur) + Pralidoksim / 2-PAM (enzimi reaktive eder; karbamatlarda rutin gerekmez)." },
+      { k: "Metanol & Etilen Glikol", v: "Alkol dehidrogenaz inhibisyonu için antidot: Fomepizol (yoksa Etanol). Metanol → optik nörit/körlük; Etilen glikol → Ca-okzalat kristali + ABY." },
+      { k: "Kanserojen Eşleştirmeleri", v: "Vinil klorür → Karaciğer Anjiyosarkomu (+ akroosteoliz) | 2-Naftilamin / Benzidin → Mesane Ca | Krom (VI) / Nikel → Akciğer & Nazal sinüs Ca | Kadmiyum → Proksimal tübül (β2-mikroglobulinüri) + amfizem." }
+    ]
+  },
+  {
+    id: "klinik",
+    cat: "Klinik & Hastalık",
+    badge: "🫁 KLİNİK & EPİDEMİYOLOJİ",
+    tone: "info",
+    title: "Pnömokonyozlar, Biyolojik Riskler & 4 Temel Formül",
+    time: "~10 dk",
+    items: [
+      { k: "Silikozis vs Asbestozis", v: "Silikozis: Üst zonlar, yumurta kabuğu hiler kalsifikasyon, Tüberküloz riski ↑ | Asbestozis: Alt zonlar, plevral plak, ferruginöz cisimcik, mezotelyoma. (Caplan: Pnömokonyoz + RA)." },
+      { k: "Bissinozis & Berilyozis", v: "Bissinozis: Pamuk tozu, Pazartesi sabahı göğüs sıkışması/ateşi | Berilyozis: Sarkoidoz taklitçisi non-kazeifiye granülom (Kveim testi negatif)." },
+      { k: "Biyolojik Etken Risk Grupları", v: "Grup 1: Zararsız · Grup 2: Tedavi/koruma var, topluma yayılmaz (Staph, Tetanoz) · Grup 3: Ağır hastalık ama koruma/tedavi VAR (Tbc, HBV, HCV, HIV, Brusella, Şarbon) · Grup 4: Ağır, koruma/tedavi YOK (Ebola, Marburg, Kırım-Kongo)." },
+      { k: "Duyarlılık vs Özgüllük", v: "Duyarlılık (Sensitivite) = TP/(TP+FN) [Tarama testi!] · Özgüllük (Spesifite) = TN/(TN+FP) [Doğrulama testi!] · PPD = TP/(TP+FP) [Prevalans ↑ → PPD ↑]." },
+      { k: "Araştırma Tipleri", v: "Kohort: İleriye dönük → İnsidans & Rölatif Risk (RR) · Vaka-Kontrol: Geriye dönük (nadir hastalık) → Odds Ratio (OR) · Kesitsel: Anlık → Prevalans." },
+      { k: "Kaza Sıklık & Ağırlık Oranı", v: "Sıklık Oranı = (Kaza × 1.000.000) / Toplam Çalışma Saati · Ağırlık Oranı = (Kayıp Gün × 1.000) / Toplam Çalışma Saati (Ölüm/Tam maluliyet = 7.500 gün)." }
+    ]
+  },
+  {
+    id: "tuzaklar",
+    cat: "Son Tuzaklar",
+    badge: "⚡ SON 10 TUZAK · OKUMADAN GİRME",
+    tone: "err",
+    title: "ÖSYM / GAZİÖDM'nin En Sık Çeldirici Koyduğu 10 Nokta",
+    time: "~8 dk",
+    items: [
+      { k: "1. Çalışmaktan Kaçınma Hakkı", v: "Önce Kurula (yoksa İşverene) başvurulur; yakın/hayati tehlikede talep beklemeden çalışmaktan kaçınılır, ücret TAM ödenir." },
+      { k: "2. İşin Durdurulması", v: "Müfettiş tespit → 3 kişilik heyet 2 GÜNDE karar → Mülki idare amiri 24 SAATTE mühürler → İşveren itirazı 6 İŞ GÜNÜ içinde İş Mahkemesine (mahkeme 6 iş gününde kesin karar)." },
+      { k: "3. Yükümlülük Süresi Aşılırsa", v: "Meslek hastalığı yükümlülük süresi geçse bile SGK Yüksek Sağlık Kurulu kararıyla meslek hastalığı sayılabilir!" },
+      { k: "4. İSG Kurulu Kimlerde Zorunlu?", v: "50+ çalışanı olan ve 6 AYDAN FAZLA süren sürekli işlerde. Toplantı sıklığı: Çok Tehlikeli 1 ay, Tehlikeli 2 ay, Az Tehlikeli 3 ay." },
+      { k: "5. Sağlık Dosyası Gizliliği", v: "İYH gözetiminde gizli saklanır; işveren ve İGU tıbbi tanıyı göremez. İşçi başka işyerine geçerse yeni işyerine onaylı örneği gönderilir." },
+      { k: "6. Risk Değerlendirmesi Ekibi", v: "İşveren/vekili + İGU + İYH + Çalışan Temsilcisi + Destek Elemanı + Birim çalışanları (hepsi birlikte yer alır!)." },
+      { k: "7. KKD Kuralları", v: "Toplu korunma her zaman önceliklidir, KKD en son çaredir. CE işaretli olmalı, çalışana ÜCRETSİZ verilir." },
+      { k: "8. Çocuk vs Genç İşçi", v: "Çocuk işçi: 14'ünü bitirmiş 15'ini doldurmamış (hafif işler, günde max 7 sa / hafta 35 sa). Genç işçi: 15'ini doldurmuş 18'ini doldurmamış (ağır/tehlikeli ve gece yasak!)." },
+      { k: "9. Tam Zamanlı İYH + DSP Kuralı", v: "Çok tehlikeli sınıfta 750+ çalışanda Tam Zamanlı İYH zorunlu olduğu için DSP çalıştırma zorunluluğu ortadan kalkar! (10–49: 10 dk, 50–249: 15 dk, 250–749: 20 dk)." },
+      { k: "10. Etik & Bağımsızlık (ICOH)", v: "İYH mesleki bağımsızlığa sahiptir; işveren talebiyle çalışanın tıbbi sırrını açıklayamaz, çalışan sağlığını ticari çıkarın üzerinde tutar." }
+    ]
+  }
+];
+
+function toggleLastHourBlock(id) {
+  const idx = STATE.lastHourDone.indexOf(id);
+  if (idx >= 0) STATE.lastHourDone.splice(idx, 1);
+  else STATE.lastHourDone.push(id);
+  saveState();
+  render();
+}
+
+function renderLastHour() {
+  const cats = ["Tümü", "2026 Güncel", "Sayılar & Süreler", "Toksikoloji & Antidot", "Klinik & Hastalık", "Son Tuzaklar"];
+  const list = LAST_HOUR_BLOCKS.filter(b => STATE.lastHourCat === "Tümü" || b.cat === STATE.lastHourCat);
+  const doneCount = STATE.lastHourDone.length;
+  const pct = Math.round((doneCount / LAST_HOUR_BLOCKS.length) * 100);
+  const toneBorder = { err: "var(--error)", warn: "var(--warning)", ok: "var(--success)", pri: "var(--primary)", info: "var(--primary)" };
+  const toneBadge = { err: "badge-crit", warn: "badge-high", ok: "badge-ok", pri: "badge-info", info: "badge-info" };
+
+  return `
+    <div class="space-y-4">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="max-w-3xl space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge-crit px-2 py-0.5 rounded text-[11px] font-bold">⏱️ SON 60 DAKİKA · ALTIN TEKRAR</span>
+              <span class="badge-ok px-2 py-0.5 rounded text-[11px] font-bold">6 BLOK · ~53 DK TOPLAM OKUMA</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-[var(--foreground)]">Sınavdan 1 Saat Önce — Salt Ezber &amp; Mutlaka Bakılacaklar</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Sınav kapısında veya son 1 saatte uzun konu anlatımı okumak yerine sadece <strong>doğrudan şık eleten rakamları, 2026 güncellemelerini, antidotları, formülleri ve klasik tuzakları</strong> buradan tarayın.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-mono font-bold">
+              ✅ ${doneCount}/${LAST_HOUR_BLOCKS.length} Blok (%${pct})
+            </div>
+            <button onclick="window.print()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer no-print">🖨️ Yazdır / PDF</button>
+          </div>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
+          <div class="h-full rounded-full transition-all" style="width:${pct}%;background:var(--success);"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+          <div class="flex flex-wrap gap-1.5">
+            ${cats.map(c => `<button onclick="STATE.lastHourCat='${c}'; render()" class="px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer ${STATE.lastHourCat === c ? 'border-transparent' : 'border-[var(--border)] bg-[var(--content)]'}" style="${STATE.lastHourCat === c ? 'background:var(--primary);color:var(--primary-foreground);' : ''}">${c}</button>`).join("")}
+          </div>
+          <div class="flex items-center gap-2 text-[11px]">
+            <button onclick="switchTab('mnemonics')" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] font-semibold cursor-pointer">🧠 36 Kodlama</button>
+            <button onclick="switchTab('lab')" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] font-semibold cursor-pointer">🧮 Hesaplayıcılar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        ${list.map(b => {
+          const isDone = STATE.lastHourDone.includes(b.id);
+          return `
+            <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden" style="border-left:4px solid ${toneBorder[b.tone] || 'var(--primary)'};">
+              <div class="px-4 py-3 border-b border-[var(--border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="${toneBadge[b.tone] || 'badge-info'} px-2 py-0.5 rounded text-[10px] font-bold">${b.badge}</span>
+                  <h3 class="text-sm font-bold text-[var(--foreground)]">${b.title}</h3>
+                  <span class="text-[11px] font-mono text-[var(--muted-foreground)]">(${b.time})</span>
+                </div>
+                <button onclick="toggleLastHourBlock('${b.id}')" class="px-2.5 py-1 rounded-md text-[11px] font-bold border cursor-pointer no-print ${isDone ? 'border-transparent' : 'border-[var(--border)] bg-[var(--card)]'}" style="${isDone ? 'background:var(--success);color:#fff;' : ''}">
+                  ${isDone ? '✅ Okundu' : '○ Okudum İşaretle'}
+                </button>
+              </div>
+              <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${b.items.map(it => `
+                  <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-xs leading-relaxed">
+                    <div class="font-bold text-[var(--foreground)] mb-0.5">${it.k}</div>
+                    <div class="text-[var(--muted-foreground)]">${it.v}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// GLOBAL SEARCH (/) ACROSS ALL TABS
 // ============================================================
 function openSearch() {
   const m = document.getElementById("search-modal");
