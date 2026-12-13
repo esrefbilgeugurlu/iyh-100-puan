@@ -6227,14 +6227,155 @@ const LAST_HOUR_BLOCKS = [
     badge: "🚨 EN KRİTİK · 2026 GÜNCEL",
     tone: "err",
     title: "2026 Mevzuat & Değişen Rakamlar (Doğrudan Soru Adayı)",
-    time: "~7 dk",
+    time: "~6 dk",
     items: [
-      { k: "İSG Eğitim Tekrar Süresi (2026)", v: "Az / Tehlikeli / Çok Tehlikeli sınıfların HEPSİNDE 8 SAAT! (İlk işe giriş temel eğitimi ise 8 - 12 - 16 saat)." },
-      { k: "ÇASMER (Çalışan Sağlığı Merkezi)", v: "10'dan az çalışanı olan Az Tehlikeli işyerleri ile Kamu kurumları İSG hizmetini ÇASMER veya OSGB'den alabilir (eski 50 altı işveren muafiyeti kalktı)." },
-      { k: "Ağır ve Tehlikeli İşler", v: "6331 sayılı Kanun sonrası yürürlükte DEĞİL; yerine Tehlike Sınıfları Tebliği ve İşe Giriş/Periyodik Sağlık Muayenesi geçerlidir." },
-      { k: "İş Kazası & Meslek Hastalığı Bildirimi", v: "İşveren kazayı/meslek hastalığını öğrendikten sonra SGK'ya 3 İŞ GÜNÜ içinde bildirir. Sağlık hizmet sunucuları ise 10 GÜN içinde SGK'ya bildirir." },
-      { k: "İSG-KATİP Sözleşme & Fesih", v: "Atamalar İSG-KATİP üzerinden e-onay ile yapılır; sözleşme feshi 3 iş günü içinde sistemden bildirilir." },
-      { k: "Kurul Toplantı Çağrısı & Sekreter", v: "Kurul sekreteri İş Güvenliği Uzmanıdır (tam zamanlı İGU yoksa İK/personel/mali işler personeli). Çağrı toplantıdan en az 48 SAAT önce yapılır." }
+      {
+        k: "İSG Eğitim Süreleri (2026 Güncel)",
+        lines: [
+          "<strong>Temel (İşe Giriş) Eğitim:</strong> Az Tehlikeli <strong>8 saat</strong> · Tehlikeli <strong>12 saat</strong> · Çok Tehlikeli <strong>16 saat</strong>",
+          "<strong>Tekrar (Yenileme) Eğitimi (2026!):</strong> Tüm sınıflarda eşitlendi → <strong>HEPSİNDE 8 SAAT</strong>"
+        ]
+      },
+      {
+        k: "ÇASMER (Çalışan Sağlığı Merkezi)",
+        lines: [
+          "10'dan az çalışanı olan <strong>Az Tehlikeli</strong> işyerleri ile <strong>Kamu kurumları</strong> İSG hizmetini <strong>ÇASMER</strong> veya <strong>OSGB</strong>'den alabilir",
+          "Eski 50 altı işveren muafiyeti yürürlükte değildir (6331 tam kapsam)"
+        ]
+      },
+      {
+        k: "Ağır ve Tehlikeli İşler Yönetmeliği",
+        lines: [
+          "6331 sayılı Kanun sonrası <strong>yürürlükte DEĞİLDİR</strong>",
+          "Yerine <strong>Tehlike Sınıfları Tebliği</strong> + <strong>İşe Giriş / Periyodik Sağlık Muayenesi</strong> geçerlidir"
+        ]
+      },
+      {
+        k: "İş Kazası & Meslek Hastalığı Bildirim Süreleri",
+        lines: [
+          "<strong>İşveren:</strong> Kazayı veya meslek hastalığını öğrendikten sonra <strong>3 İŞ GÜNÜ</strong> içinde SGK'ya bildirir",
+          "<strong>Sağlık Hizmet Sunucuları / Yetkili Hastane:</strong> <strong>10 GÜN</strong> içinde SGK'ya bildirir"
+        ]
+      },
+      {
+        k: "İSG-KATİP Sözleşme & Fesih",
+        lines: [
+          "Atamalar <strong>İSG-KATİP</strong> üzerinden e-onay ile yapılır",
+          "Sözleşme feshi <strong>3 İŞ GÜNÜ</strong> içinde sistem üzerinden bildirilir"
+        ]
+      },
+      {
+        k: "İSG Kurulu Toplantı & Sekreterlik",
+        lines: [
+          "<strong>Kurul Sekreteri:</strong> İş Güvenliği Uzmanı (tam zamanlı İGU yoksa İK/personel/mali işler personeli)",
+          "<strong>Toplantı Çağrısı:</strong> Toplantıdan en az <strong>48 SAAT</strong> önce gündemle birlikte yapılır"
+        ]
+      }
+    ]
+  },
+  {
+    id: "sirali",
+    cat: "Sıralı Sınıflamalar",
+    badge: "📶 SIRALI BASAMAKLAR & SINIFLAMALAR",
+    tone: "info",
+    title: "Sınavda Sırası & Kademesi Sorulan Tüm Şemalar (Alt Alta)",
+    time: "~9 dk",
+    items: [
+      {
+        k: "Biyolojik Etken Risk Grupları (1 → 4)",
+        lines: [
+          "<strong>Grup 1:</strong> İnsanda hastalığa yol açma ihtimali yok",
+          "<strong>Grup 2:</strong> Hastalık yapar, çalışana zarar verebilir; topluma yayılma ihtimali yok; <strong>etkili korunma/tedavi VAR</strong> (<em>Staph, Tetanoz</em>)",
+          "<strong>Grup 3:</strong> Ağır hastalık yapar, topluma yayılma riski var; ancak <strong>etkili korunma/tedavi VAR</strong> (<em>Tbc, HBV, HCV, HIV, Brusella, Şarbon</em>)",
+          "<strong>Grup 4:</strong> Ağır hastalık, topluma yayılma riski yüksek; <strong>etkili korunma/tedavi YOK</strong> (<em>Ebola, Marburg, Kırım-Kongo, Lassa</em>)"
+        ]
+      },
+      {
+        k: "Sağlıkta Korunma Düzeyleri (Primordiyal → 4.)",
+        lines: [
+          "<strong>Primordiyal (Temel):</strong> Risk faktörünün toplumda hiç oluşmasını önlemek (sağlıklı yaşam kültürü)",
+          "<strong>Birincil (Primer):</strong> Hastalık başlamadan etkeni önlemek (aşı, KKD, ortam havalandırması, işe giriş muayenesi)",
+          "<strong>İkincil (Sekonder):</strong> Hastalığı belirti vermeden erken yakalamak (periyodik muayene, odyometri, SFT, tarama)",
+          "<strong>Üçüncül (Tersiyer):</strong> Kalıcı hasar/komplikasyonu azaltmak ve rehabilite etmek (işe dönüş uyumu)",
+          "<strong>Dördüncül (Kuaterner):</strong> Gereksiz tıbbi müdahale ve aşırı tanı/tedaviden korumak"
+        ]
+      },
+      {
+        k: "Risk Kontrol Hiyerarşisi (En Etkiliden En Sona)",
+        lines: [
+          "<strong>1. Bertaraf (Ortadan Kaldırma):</strong> Tehlikeyi kaynakta tamamen yok et",
+          "<strong>2. İkame (Yerine Koyma):</strong> Tehlikeliyi daha az tehlikeliyle değiştir (ör. benzen yerine toluen)",
+          "<strong>3. Mühendislik Önlemleri:</strong> İzolasyon, kapalı sistem, lokal aspirasyon",
+          "<strong>4. İdari Önlemler & İşaretler:</strong> Rotasyon, çalışma süresi azaltma, eğitim, uyarı levhası",
+          "<strong>5. KKD (Kişisel Koruyucu Donanım):</strong> En son çaredir; toplu korunma her zaman önceliklidir"
+        ]
+      },
+      {
+        k: "Risk Değerlendirmesi 5 Adımı",
+        lines: [
+          "<strong>1. Adım:</strong> Tehlikeleri tanımlama",
+          "<strong>2. Adım:</strong> Riskleri belirleme ve analiz etme",
+          "<strong>3. Adım:</strong> Risk kontrol tedbirlerine karar verme",
+          "<strong>4. Adım:</strong> Dokümantasyon (yazılı hale getirme)",
+          "<strong>5. Adım:</strong> İzleme ve periyodik yenileme (6-4-2 yıl)"
+        ]
+      },
+      {
+        k: "Yangın Sınıfları (A → B → C → D → F)",
+        lines: [
+          "<strong>A Sınıfı:</strong> Katı madde yangınları (odun, kağıt, tekstil) → Su / Kuru kimyevi toz",
+          "<strong>B Sınıfı:</strong> Sıvı yanıcılar (benzin, tiner, yağ) → Köpük / CO₂ / KKT (Su KULLANILMAZ)",
+          "<strong>C Sınıfı:</strong> Gaz yangınları (LPG, doğalgaz, metan) → Önce vanayı kes, KKT / Halon alternatifi",
+          "<strong>D Sınıfı:</strong> Hafif metal yangınları (magnezyum, sodyum, alüminyum) → Özel D tozu (Su/CO₂ YASAK)",
+          "<strong>F Sınıfı:</strong> Pişirme yağı yangınları (bitkisel/hayvansal mutfak yağları) → Özel F tipi söndürücü"
+        ]
+      },
+      {
+        k: "Güvenlik & Sağlık İşaretleri Renkleri",
+        lines: [
+          "<strong>Kırmızı (Daire / Çapraz Çizgi):</strong> Yasaklama işareti + Tehlike alarmı + Yangınla mücadele",
+          "<strong>Sarı / Kehribar (Üçgen):</strong> Uyarı işareti (dikkat, tehlike, radyasyon, biyolojik)",
+          "<strong>Mavi (Daire):</strong> Emredici / Zorunluluk işareti (baret tak, kulak koruyucu tak)",
+          "<strong>Yeşil (Kare / Dikdörtgen):</strong> Acil çıkış, kaçış yolu, ilk yardım, göz duşu"
+        ]
+      },
+      {
+        k: "Tıbbi Atık & Atık Ayrıştırma Renkleri",
+        lines: [
+          "<strong>Kırmızı Poşet:</strong> Enfeksiyöz ve patolojik tıbbi atıklar",
+          "<strong>Sarı Kutu / Kova:</strong> Kesici-delici atıklar (enjektör iğnesi, bistüri)",
+          "<strong>Mavi Poşet / Kutu:</strong> Geri dönüştürülebilir ambalaj atıkları (kağıt, plastik, cam)",
+          "<strong>Siyah Poşet:</strong> Evsel nitelikli (tehlikesiz) atıklar"
+        ]
+      },
+      {
+        k: "Toz Parçacık Boyutu & Solunum Tutulumu",
+        lines: [
+          "<strong>&gt; 10 µm:</strong> Burun ve üst solunum yollarında tutulur",
+          "<strong>5 – 10 µm:</strong> Trakea ve bronşlarda mukosiliyer klirens ile atılır",
+          "<strong>0,5 – 5 µm (Solunabilir Toz):</strong> Alveollere ulaşır ve <strong>pnömokonyoz</strong> yapar!",
+          "<strong>&lt; 0,5 µm:</strong> Alveollerde çökmeden solunumla dışarı atılma eğilimindedir"
+        ]
+      },
+      {
+        k: "Çalışma Yaşı & Yıllık Ücretli İzin Kademeleri",
+        lines: [
+          "<strong>Çocuk İşçi:</strong> 14'ünü bitirmiş, 15'ini doldurmamış (hafif işler; günde max <strong>7 sa</strong> / hafta <strong>35 sa</strong>)",
+          "<strong>Genç İşçi:</strong> 15'ini doldurmuş, 18'ini doldurmamış (ağır/tehlikeli iş ve <strong>gece YASAK</strong>)",
+          "<strong>Yıllık İzin (1–5 yıl kıdem):</strong> En az <strong>14 gün</strong>",
+          "<strong>Yıllık İzin (5–15 yıl kıdem):</strong> En az <strong>20 gün</strong>",
+          "<strong>Yıllık İzin (15+ yıl kıdem):</strong> En az <strong>26 gün</strong> (18 yaş altı ve 50 yaş üstüne en az <strong>20 gün</strong>!)"
+        ]
+      },
+      {
+        k: "ILO Temel İş Sağlığı Sözleşmeleri",
+        lines: [
+          "<strong>ILO 155:</strong> İş Sağlığı ve Güvenliği ve Çalışma Ortamına İlişkin Sözleşme (çerçeve)",
+          "<strong>ILO 161:</strong> İş Sağlığı Hizmetlerine İlişkin Sözleşme (İYH / İSG birimleri)",
+          "<strong>ILO 187:</strong> İSG'yi Geliştirme Çerçeve Sözleşmesi (ulusal politika/sistem)",
+          "<strong>ILO 138:</strong> İstihdama Kabulde Asgari Yaş · <strong>ILO 182:</strong> En Kötü Biçimlerdeki Çocuk İşçiliğinin Yasaklanması"
+        ]
+      }
     ]
   },
   {
@@ -6243,18 +6384,59 @@ const LAST_HOUR_BLOCKS = [
     badge: "🔢 SALT EZBER · SÜRELER & KOTA",
     tone: "pri",
     title: "6-4-2 | 5-3-1 | 3-2-1 Üçlüleri & İSG Çalışma Dakikaları",
-    time: "~10 dk",
+    time: "~9 dk",
     items: [
-      { k: "Risk Değerlendirmesi & Acil Durum Planı", v: "Az: 6 yıl · Tehlikeli: 4 yıl · Çok Tehlikeli: 2 yıl (6-4-2)." },
-      { k: "Periyodik Sağlık Muayenesi", v: "Az: 5 yıl · Tehlikeli: 3 yıl · Çok Tehlikeli: 1 yıl (5-3-1). Özel gruplar (çocuk/genç/gebe/emziren): 6 AYDA 1. Gece postası: 2 YILDA 1." },
-      { k: "İSG Eğitim Tekrar Periyodu", v: "Az: 3 yıl · Tehlikeli: 2 yıl · Çok Tehlikeli: 1 yıl (3-2-1 · Hepsi 8 saat!). Tahliye tatbikatı: Yılda en az 1 kez." },
-      { k: "İşyeri Hekimi (İYH) Süre & Tam Zamanlı", v: "5 - 10 - 15 dk/çalışan/ay · Tam zamanlı sınırı: Az 2000 / Teh 1000 / Çok Teh 750 çalışan." },
-      { k: "İş Güvenliği Uzmanı (İGU) Süre & Tam Zamanlı", v: "10 - 20 - 40 dk/çalışan/ay · Tam zamanlı sınırı: Az 1000 / Teh 500 / Çok Teh 250 çalışan." },
-      { k: "Diğer Sağlık Personeli (DSP)", v: "Sadece Çok Tehlikeli (10+ çalışan): 10–49 → 10 dk, 50–249 → 15 dk, 250+ → 20 dk. (Tam zamanlı İYH varsa DSP zorunlu DEĞİL!)." },
-      { k: "Çalışan Temsilcisi Sayısı", v: "2–50 → 1 | 51–100 → 2 | 101–500 → 3 | 501–1000 → 4 | 1001–2000 → 5 | 2001+ → 6 temsilci." },
-      { k: "İlk Yardımcı & Destek Elemanı", v: "İlk yardımcı: Az Teh 20'de 1, Teh 15'te 1, Çok Teh 10'da 1. Yangın/Arama-Kurtarma destek elemanı: Az/Teh 50'de 1, Çok Teh 30'da 1." },
-      { k: "Kayıt Saklama Süreleri", v: "Kişisel sağlık dosyası: 15 YIL · Asbest, kanserojen/mutajen, biyolojik (Grup 3-4) ve radyasyon maruziyet kayıtları: 40 YIL!" },
-      { k: "Gece & Gebe/Emziren Sınırları", v: "Gece dönemi: 20:00–06:00, max 7,5 saat. Gebe/emziren: günde max 7,5 saat, doğumdan sonra 1 yıl gece yasağı, analık izni 8+8=16 hafta, süt izni 1,5 saat/gün." }
+      {
+        k: "Periyodik Yenileme Üçlüleri (Az → Teh → Çok Teh)",
+        lines: [
+          "<strong>Risk Değerlendirmesi &amp; Acil Durum Planı:</strong> <strong>6 - 4 - 2 yıl</strong>",
+          "<strong>Periyodik Sağlık Muayenesi:</strong> <strong>5 - 3 - 1 yıl</strong>",
+          "<strong>Özel Gruplar (Çocuk / Genç / Gebe / Emziren):</strong> <strong>6 AYDA 1</strong> · <strong>Gece Postası:</strong> <strong>2 YILDA 1</strong>",
+          "<strong>İSG Eğitim Tekrar Periyodu:</strong> <strong>3 - 2 - 1 yıl</strong> (hepsi 8 saat)",
+          "<strong>Tahliye Tatbikatı:</strong> Tüm sınıflarda <strong>yılda en az 1 kez</strong>"
+        ]
+      },
+      {
+        k: "İSG Profesyoneli Dakika & Tam Zamanlı Sınırları",
+        lines: [
+          "<strong>İşyeri Hekimi (İYH):</strong> <strong>5 - 10 - 15 dk</strong>/çalışan/ay · Tam zamanlı: <strong>2000 / 1000 / 750</strong>",
+          "<strong>İş Güvenliği Uzmanı (İGU):</strong> <strong>10 - 20 - 40 dk</strong>/çalışan/ay · Tam zamanlı: <strong>1000 / 500 / 250</strong>",
+          "<strong>Diğer Sağlık Personeli (DSP — Sadece Çok Tehlikeli 10+):</strong> 10–49 → <strong>10 dk</strong> · 50–249 → <strong>15 dk</strong> · 250+ → <strong>20 dk</strong>",
+          "<strong>İstisna:</strong> Tam zamanlı İYH görevlendirilen işyerinde DSP çalıştırmak <strong>zorunlu DEĞİLDİR</strong>"
+        ]
+      },
+      {
+        k: "Çalışan Temsilcisi Sayıları",
+        lines: [
+          "<strong>2 – 50 çalışan:</strong> 1 temsilci",
+          "<strong>51 – 100 çalışan:</strong> 2 temsilci",
+          "<strong>101 – 500 çalışan:</strong> 3 temsilci",
+          "<strong>501 – 1000 çalışan:</strong> 4 temsilci",
+          "<strong>1001 – 2000 çalışan:</strong> 5 temsilci · <strong>2001+ çalışan:</strong> 6 temsilci"
+        ]
+      },
+      {
+        k: "İlk Yardımcı & Destek Elemanı Kotaları",
+        lines: [
+          "<strong>İlk Yardımcı (İlkyardım Yön.):</strong> Az Tehlikeli <strong>20'de 1</strong> · Tehlikeli <strong>15'te 1</strong> · Çok Tehlikeli <strong>10'da 1</strong>",
+          "<strong>Yangın / Arama-Kurtarma Destek Elemanı:</strong> Az Tehlikeli <strong>50'de 1</strong> · Tehlikeli <strong>50'de 1</strong> · Çok Tehlikeli <strong>30'da 1</strong>"
+        ]
+      },
+      {
+        k: "Kayıt Saklama Süreleri",
+        lines: [
+          "<strong>Kişisel Sağlık Dosyası (Genel):</strong> İşten ayrılmadan sonra <strong>15 YIL</strong>",
+          "<strong>Özel Maruziyet Kayıtları:</strong> Asbest, kanserojen/mutajen, biyolojik (Grup 3-4) ve radyasyon kayıtları → <strong>40 YIL</strong>"
+        ]
+      },
+      {
+        k: "Gece & Gebe / Emziren Çalışan Sınırları",
+        lines: [
+          "<strong>Gece Dönemi:</strong> <strong>20:00 – 06:00</strong> arası, günde max <strong>7,5 saat</strong>",
+          "<strong>Gebe / Emziren:</strong> Günde max <strong>7,5 saat</strong>; doğumdan sonra <strong>1 yıl</strong> gece çalıştırılmaz",
+          "<strong>Analık İzni:</strong> Doğum öncesi 8 + sonrası 8 = <strong>16 hafta</strong> · <strong>Süt İzni:</strong> Günde <strong>1,5 saat</strong>"
+        ]
+      }
     ]
   },
   {
@@ -6263,15 +6445,53 @@ const LAST_HOUR_BLOCKS = [
     badge: "⚛️ FİZİKSEL & KİMYASAL EŞİKLER",
     tone: "warn",
     title: "Desibel, Titreşim, Asbest, Toz, Radyasyon & Termal Konfor",
-    time: "~8 dk",
+    time: "~7 dk",
     items: [
-      { k: "Gürültü (8 saatlik LEX,8saat)", v: "En düşük eylem: 80 dB(A) (KKD hazırla) · En yüksek eylem: 85 dB(A) (KKD takmak ZORUNLU + işaretle) · Sınır değer: 87 dB(A) (kulak koruyucu DAHİL)." },
-      { k: "Gürültü Pik Basınç (Ppeak)", v: "80 dB karşılığı 112 Pa · 85 dB karşılığı 137 Pa · 87 dB sınır değeri 140 Pa." },
-      { k: "Titreşim (8 saatlik)", v: "El-kol: Eylem 2,5 m/s² / Sınır 5 m/s² (Beyaz parmak / Raynaud) · Tüm vücut: Eylem 0,5 m/s² / Sınır 1,15 m/s² (Lomber disk)." },
-      { k: "Asbest (Lif Sınır Değeri)", v: "8 saatlik TWA sınır değer: 0,1 lif/cm³. Beyaz=Krizotil, Mavi=Krosidolit (en kanserojen), Kahverengi=Amozit. Mezotelyoma + plevral plak." },
-      { k: "Toz & Silika (TWA)", v: "İnert toz: solunabilir 5 mg/m³, toplam 15 mg/m³ · Kristal silika (kuvars): 0,1 mg/m³ · Kömür tozu pnömokonyoz limiti: 5 mg/m³ (ülke bazlı mevzuatta solunabilir)." },
-      { k: "İyonlaştırıcı Radyasyon", v: "Radyasyon görevlisi: ardışık 5 yıl ort. 20 mSv/yıl (tek yıl max 50 mSv) · Halk / Gebe (karın yüzeyi): 1 mSv/yıl." },
-      { k: "Termal Konfor & Aydınlatma", v: "Masa başı: 20–24°C, Ağır iş: 16–19°C, Nem: %30–70, Hava akımı: ≤0,5 m/s. Büro aydınlatma: 500 lx, kaba iş 50–100 lx, hassas 1000+ lx." }
+      {
+        k: "Gürültü Eylem & Sınır Değerleri (8 saatlik LEX)",
+        lines: [
+          "<strong>En Düşük Eylem:</strong> <strong>80 dB(A)</strong> / <strong>112 Pa</strong> → KKD hazır bulundur",
+          "<strong>En Yüksek Eylem:</strong> <strong>85 dB(A)</strong> / <strong>137 Pa</strong> → KKD takmak <strong>ZORUNLU</strong> + işaretle",
+          "<strong>Maruziyet Sınır Değeri:</strong> <strong>87 dB(A)</strong> / <strong>140 Pa</strong> → Kulak koruyucu <strong>DAHİL</strong> aşılamaz!"
+        ]
+      },
+      {
+        k: "Titreşim Eylem & Sınır Değerleri (8 saatlik)",
+        lines: [
+          "<strong>El-Kol Titreşimi:</strong> Eylem <strong>2,5 m/s²</strong> · Sınır <strong>5 m/s²</strong> (Beyaz parmak / Raynaud)",
+          "<strong>Tüm Vücut Titreşimi:</strong> Eylem <strong>0,5 m/s²</strong> · Sınır <strong>1,15 m/s²</strong> (Lomber disk hernisi)"
+        ]
+      },
+      {
+        k: "Asbest (Lif Sınır Değeri & Türleri)",
+        lines: [
+          "<strong>8 Saatlik TWA Sınır Değer:</strong> <strong>0,1 lif/cm³</strong>",
+          "<strong>Türleri:</strong> Beyaz = <strong>Krizotil</strong> · Mavi = <strong>Krosidolit</strong> (en kanserojen!) · Kahverengi = <strong>Amozit</strong>",
+          "<strong>Klinik:</strong> Mezotelyoma, plevral plak, alt zon tutulumu"
+        ]
+      },
+      {
+        k: "Toz & Kristal Silika Sınırları (TWA)",
+        lines: [
+          "<strong>İnert Toz:</strong> Solunabilir <strong>5 mg/m³</strong> · Toplam <strong>15 mg/m³</strong>",
+          "<strong>Kristal Silika (Kuvars):</strong> <strong>0,1 mg/m³</strong>"
+        ]
+      },
+      {
+        k: "İyonlaştırıcı Radyasyon Doz Sınırları",
+        lines: [
+          "<strong>Radyasyon Görevlisi:</strong> Ardışık 5 yıl ortalaması <strong>20 mSv/yıl</strong> (tek bir yılda max <strong>50 mSv</strong>)",
+          "<strong>Halk &amp; Gebe (Karın Yüzeyi):</strong> <strong>1 mSv/yıl</strong>"
+        ]
+      },
+      {
+        k: "Termal Konfor & Aydınlatma",
+        lines: [
+          "<strong>Sıcaklık:</strong> Masa başı <strong>20–24°C</strong> · Ağır iş <strong>16–19°C</strong>",
+          "<strong>Bağıl Nem:</strong> <strong>%30 – %70</strong> · <strong>Hava Akım Hızı:</strong> <strong>≤ 0,5 m/s</strong>",
+          "<strong>Aydınlatma:</strong> Kaba iş <strong>50–100 lx</strong> · Büro <strong>500 lx</strong> · Çok hassas <strong>1000+ lx</strong>"
+        ]
+      }
     ]
   },
   {
@@ -6280,32 +6500,117 @@ const LAST_HOUR_BLOCKS = [
     badge: "🧪 BİYOBELİRTEÇ & ANTİDOT",
     tone: "ok",
     title: "Ağır Metaller, Çözücüler, Gazlar & Hedef Organlar",
-    time: "~10 dk",
+    time: "~9 dk",
     items: [
-      { k: "Kurşun (Pb)", v: "ALA-dehidrataz inhibisyonu → İdrarda ALA artar, kanda Çinko Protoporfirin (ZPP) artar. Bazofilik noktalanma, Burton çizgisi, düşük el (radial sinir). Antidot: EDTA / DMSA / BAL." },
-      { k: "Cıva (Hg)", v: "Eretizm (kişilik/huy değişimi), intansiyonel tremor, gingivostomatit, nefrotoksisite. Antidot: DMSA / DMPS / BAL." },
-      { k: "Benzen vs Toluen", v: "Benzen: İdrarda Trans-trans mukonik asit (ttMA) / S-fenilmerkaptürik asit → Kemik iliği aplazisi & AML lösemi! | Toluen: İdrarda Hippurik asit (lösemi YAPMAZ)." },
-      { k: "Karbonmonoksit (CO)", v: "Hb'ye O₂'den ~200–240 kat yüksek afinite (COHb). Tedavi: %100 O₂ (yarı ömür 4–5 sa → 60–90 dk) veya ağırda Hiperbarik O₂." },
-      { k: "Siyanür (HCN)", v: "Sitokrom a3 (oksidaz) inhibisyonu, laktik asidoz, acı badem kokusu. İlk tercih antidot: Hidroksokobalamin (B12a) veya Na-Tiyosülfat + Na-Nitrit." },
-      { k: "Organofosfat vs Karbamat", v: "AChE inhibisyonu (SLUDGE + nikotinik). Antidot: Atropin (sekresyon kurutur) + Pralidoksim / 2-PAM (enzimi reaktive eder; karbamatlarda rutin gerekmez)." },
-      { k: "Metanol & Etilen Glikol", v: "Alkol dehidrogenaz inhibisyonu için antidot: Fomepizol (yoksa Etanol). Metanol → optik nörit/körlük; Etilen glikol → Ca-okzalat kristali + ABY." },
-      { k: "Kanserojen Eşleştirmeleri", v: "Vinil klorür → Karaciğer Anjiyosarkomu (+ akroosteoliz) | 2-Naftilamin / Benzidin → Mesane Ca | Krom (VI) / Nikel → Akciğer & Nazal sinüs Ca | Kadmiyum → Proksimal tübül (β2-mikroglobulinüri) + amfizem." }
+      {
+        k: "Kurşun (Pb)",
+        lines: [
+          "<strong>Biyobelirteç:</strong> ALA-dehidrataz inhibisyonu → İdrarda <strong>ALA ↑</strong>, kanda <strong>ZPP ↑</strong>",
+          "<strong>Klinik:</strong> Bazofilik noktalanma, Burton çizgisi (diş eti), düşük el (radial sinir)",
+          "<strong>Antidot:</strong> <strong>EDTA / DMSA (Succimer) / BAL</strong>"
+        ]
+      },
+      {
+        k: "Cıva (Hg)",
+        lines: [
+          "<strong>Klinik:</strong> <strong>Eretizm</strong> (kişilik/huy değişimi), intansiyonel tremor, gingivostomatit, nefrotoksisite",
+          "<strong>Antidot:</strong> <strong>DMSA / DMPS / BAL</strong>"
+        ]
+      },
+      {
+        k: "Benzen vs Toluen (Klasik İkili)",
+        lines: [
+          "<strong>Benzen (C₆H₆):</strong> İdrarda <strong>Trans-trans mukonik asit (ttMA)</strong> / S-fenilmerkaptürik asit → Kemik iliği aplazisi &amp; <strong>AML lösemi</strong>!",
+          "<strong>Toluen:</strong> İdrarda <strong>Hippurik asit</strong> → Lösemi <strong>YAPMAZ</strong> (nörotoksik)"
+        ]
+      },
+      {
+        k: "Karbonmonoksit (CO)",
+        lines: [
+          "<strong>Mekanizma:</strong> Hb'ye O₂'den ~200–240 kat yüksek afinite (<strong>COHb</strong>)",
+          "<strong>Tedavi:</strong> <strong>%100 O₂</strong> (yarı ömür 4–5 saatten 60–90 dk'ya düşer) veya ağırda <strong>Hiperbarik O₂</strong>"
+        ]
+      },
+      {
+        k: "Siyanür (HCN)",
+        lines: [
+          "<strong>Mekanizma:</strong> Sitokrom a3 (oksidaz) inhibisyonu, laktik asidoz, acı badem kokusu",
+          "<strong>Antidot:</strong> İlk tercih <strong>Hidroksokobalamin (B12a)</strong> (veya Na-Tiyosülfat + Na-Nitrit)"
+        ]
+      },
+      {
+        k: "Organofosfat vs Karbamat",
+        lines: [
+          "<strong>Mekanizma:</strong> Asetilkolinesteraz inhibisyonu (SLUDGE + nikotinik bulgular)",
+          "<strong>Antidot:</strong> <strong>Atropin</strong> (sekresyon kurutur) + <strong>Pralidoksim / 2-PAM</strong> (enzim reaktivatörü; karbamatlarda rutin gerekmez)"
+        ]
+      },
+      {
+        k: "Metanol & Etilen Glikol",
+        lines: [
+          "<strong>Ortak Antidot:</strong> <strong>Fomepizol</strong> (yoksa Etanol)",
+          "<strong>Farkı:</strong> Metanol → <strong>Optik nörit / körlük</strong> · Etilen glikol → <strong>Ca-okzalat kristali + ABY</strong>"
+        ]
+      },
+      {
+        k: "Kanserojen — Hedef Organ Eşleştirmeleri",
+        lines: [
+          "<strong>Vinil Klorür:</strong> Karaciğer <strong>Anjiyosarkomu</strong> + akroosteoliz",
+          "<strong>2-Naftilamin / Benzidin:</strong> <strong>Mesane Ca</strong>",
+          "<strong>Krom (VI) / Nikel:</strong> Akciğer Ca + <strong>Nazal septum perforasyonu / Nazal sinüs Ca</strong>",
+          "<strong>Kadmiyum (Cd):</strong> Proksimal tübül hasarı (<strong>β2-mikroglobulinüri</strong>) + amfizem"
+        ]
+      }
     ]
   },
   {
     id: "klinik",
     cat: "Klinik & Hastalık",
     badge: "🫁 KLİNİK & EPİDEMİYOLOJİ",
-    tone: "info",
-    title: "Pnömokonyozlar, Biyolojik Riskler & 4 Temel Formül",
-    time: "~10 dk",
+    tone: "pri",
+    title: "Pnömokonyozlar & Temel İstatistik Formülleri",
+    time: "~8 dk",
     items: [
-      { k: "Silikozis vs Asbestozis", v: "Silikozis: Üst zonlar, yumurta kabuğu hiler kalsifikasyon, Tüberküloz riski ↑ | Asbestozis: Alt zonlar, plevral plak, ferruginöz cisimcik, mezotelyoma. (Caplan: Pnömokonyoz + RA)." },
-      { k: "Bissinozis & Berilyozis", v: "Bissinozis: Pamuk tozu, Pazartesi sabahı göğüs sıkışması/ateşi | Berilyozis: Sarkoidoz taklitçisi non-kazeifiye granülom (Kveim testi negatif)." },
-      { k: "Biyolojik Etken Risk Grupları", v: "Grup 1: Zararsız · Grup 2: Tedavi/koruma var, topluma yayılmaz (Staph, Tetanoz) · Grup 3: Ağır hastalık ama koruma/tedavi VAR (Tbc, HBV, HCV, HIV, Brusella, Şarbon) · Grup 4: Ağır, koruma/tedavi YOK (Ebola, Marburg, Kırım-Kongo)." },
-      { k: "Duyarlılık vs Özgüllük", v: "Duyarlılık (Sensitivite) = TP/(TP+FN) [Tarama testi!] · Özgüllük (Spesifite) = TN/(TN+FP) [Doğrulama testi!] · PPD = TP/(TP+FP) [Prevalans ↑ → PPD ↑]." },
-      { k: "Araştırma Tipleri", v: "Kohort: İleriye dönük → İnsidans & Rölatif Risk (RR) · Vaka-Kontrol: Geriye dönük (nadir hastalık) → Odds Ratio (OR) · Kesitsel: Anlık → Prevalans." },
-      { k: "Kaza Sıklık & Ağırlık Oranı", v: "Sıklık Oranı = (Kaza × 1.000.000) / Toplam Çalışma Saati · Ağırlık Oranı = (Kayıp Gün × 1.000) / Toplam Çalışma Saati (Ölüm/Tam maluliyet = 7.500 gün)." }
+      {
+        k: "Silikozis vs Asbestozis",
+        lines: [
+          "<strong>Silikozis:</strong> <strong>Üst zonlar</strong>, yumurta kabuğu hiler kalsifikasyon, <strong>Tüberküloz</strong> riski ↑",
+          "<strong>Asbestozis:</strong> <strong>Alt zonlar</strong>, plevral plak, ferruginöz cisimcik, <strong>mezotelyoma</strong>",
+          "<strong>Caplan Sendromu:</strong> Pnömokonyoz + Romatoid Artrit"
+        ]
+      },
+      {
+        k: "Bissinozis & Berilyozis & Çiftçi Akciğeri",
+        lines: [
+          "<strong>Bissinozis:</strong> Pamuk tozu → <strong>Pazartesi sabahı</strong> göğüs sıkışması/ateşi",
+          "<strong>Berilyozis:</strong> Sarkoidoz taklitçisi <strong>non-kazeifiye granülom</strong> (Kveim testi negatif)",
+          "<strong>Çiftçi Akciğeri:</strong> Küflü saman (<em>Thermophilic actinomycetes</em>) → Tip III + IV hipersensitivite"
+        ]
+      },
+      {
+        k: "Tanı Testi Ölçütleri (2×2 Tablo)",
+        lines: [
+          "<strong>Duyarlılık (Sensitivite):</strong> <code>TP / (TP + FN)</code> → Hastaları yakalama (<strong>Tarama testi</strong>)",
+          "<strong>Özgüllük (Spesifite):</strong> <code>TN / (TN + FP)</code> → Sağlamları ayırma (<strong>Doğrulama testi</strong>)",
+          "<strong>Pozitif Prediktif Değer (PPD):</strong> <code>TP / (TP + FP)</code> → <strong>Prevalans arttıkça PPD artar!</strong>"
+        ]
+      },
+      {
+        k: "Epidemiyolojik Araştırma Tipleri",
+        lines: [
+          "<strong>Kohort:</strong> İleriye dönük (etken → hastalık) → <strong>İnsidans &amp; Rölatif Risk (RR)</strong>",
+          "<strong>Vaka-Kontrol:</strong> Geriye dönük (nadir hastalık) → <strong>Odds Ratio (OR)</strong>",
+          "<strong>Kesitsel:</strong> Anlık fotoğraf → <strong>Prevalans</strong>"
+        ]
+      },
+      {
+        k: "İş Kazası Sıklık & Ağırlık Oranı",
+        lines: [
+          "<strong>Kaza Sıklık Oranı:</strong> <code>(Kaza Sayısı × 1.000.000) / Toplam Çalışma Saati</code>",
+          "<strong>Kaza Ağırlık Oranı:</strong> <code>(Kayıp İş Günü × 1.000) / Toplam Çalışma Saati</code>",
+          "<strong>Ölüm / Tam Sürekli İş Göremezlik:</strong> Her biri <strong>7.500 kayıp gün</strong> sayılır!"
+        ]
+      }
     ]
   },
   {
@@ -6316,16 +6621,75 @@ const LAST_HOUR_BLOCKS = [
     title: "ÖSYM / GAZİÖDM'nin En Sık Çeldirici Koyduğu 10 Nokta",
     time: "~8 dk",
     items: [
-      { k: "1. Çalışmaktan Kaçınma Hakkı", v: "Önce Kurula (yoksa İşverene) başvurulur; yakın/hayati tehlikede talep beklemeden çalışmaktan kaçınılır, ücret TAM ödenir." },
-      { k: "2. İşin Durdurulması", v: "Müfettiş tespit → 3 kişilik heyet 2 GÜNDE karar → Mülki idare amiri 24 SAATTE mühürler → İşveren itirazı 6 İŞ GÜNÜ içinde İş Mahkemesine (mahkeme 6 iş gününde kesin karar)." },
-      { k: "3. Yükümlülük Süresi Aşılırsa", v: "Meslek hastalığı yükümlülük süresi geçse bile SGK Yüksek Sağlık Kurulu kararıyla meslek hastalığı sayılabilir!" },
-      { k: "4. İSG Kurulu Kimlerde Zorunlu?", v: "50+ çalışanı olan ve 6 AYDAN FAZLA süren sürekli işlerde. Toplantı sıklığı: Çok Tehlikeli 1 ay, Tehlikeli 2 ay, Az Tehlikeli 3 ay." },
-      { k: "5. Sağlık Dosyası Gizliliği", v: "İYH gözetiminde gizli saklanır; işveren ve İGU tıbbi tanıyı göremez. İşçi başka işyerine geçerse yeni işyerine onaylı örneği gönderilir." },
-      { k: "6. Risk Değerlendirmesi Ekibi", v: "İşveren/vekili + İGU + İYH + Çalışan Temsilcisi + Destek Elemanı + Birim çalışanları (hepsi birlikte yer alır!)." },
-      { k: "7. KKD Kuralları", v: "Toplu korunma her zaman önceliklidir, KKD en son çaredir. CE işaretli olmalı, çalışana ÜCRETSİZ verilir." },
-      { k: "8. Çocuk vs Genç İşçi", v: "Çocuk işçi: 14'ünü bitirmiş 15'ini doldurmamış (hafif işler, günde max 7 sa / hafta 35 sa). Genç işçi: 15'ini doldurmuş 18'ini doldurmamış (ağır/tehlikeli ve gece yasak!)." },
-      { k: "9. Tam Zamanlı İYH + DSP Kuralı", v: "Çok tehlikeli sınıfta 750+ çalışanda Tam Zamanlı İYH zorunlu olduğu için DSP çalıştırma zorunluluğu ortadan kalkar! (10–49: 10 dk, 50–249: 15 dk, 250–749: 20 dk)." },
-      { k: "10. Etik & Bağımsızlık (ICOH)", v: "İYH mesleki bağımsızlığa sahiptir; işveren talebiyle çalışanın tıbbi sırrını açıklayamaz, çalışan sağlığını ticari çıkarın üzerinde tutar." }
+      {
+        k: "1. Çalışmaktan Kaçınma Hakkı",
+        lines: [
+          "Önce <strong>Kurula</strong> (yoksa <strong>İşverene</strong>) başvurulur",
+          "Yakın ve hayati tehlikede talep beklemeden kaçınılabilir; <strong>ücret TAM ödenir</strong>"
+        ]
+      },
+      {
+        k: "2. İşin Durdurulması Süreci (Sıralı!)",
+        lines: [
+          "<strong>1.</strong> İş müfettişi tespit eder → <strong>2.</strong> <strong>3 kişilik heyet 2 GÜNDE</strong> karar verir",
+          "<strong>3.</strong> <strong>Mülki idare amiri 24 SAATTE</strong> mühürler",
+          "<strong>4.</strong> İşveren <strong>6 İŞ GÜNÜ</strong> içinde İş Mahkemesine itiraz edebilir (mahkeme 6 iş gününde kesin karar)"
+        ]
+      },
+      {
+        k: "3. Yükümlülük Süresi Aşılırsa",
+        lines: [
+          "Meslek hastalığı yükümlülük süresi geçse bile <strong>SGK Yüksek Sağlık Kurulu</strong> kararıyla meslek hastalığı sayılabilir!"
+        ]
+      },
+      {
+        k: "4. İSG Kurulu Zorunluluğu & Toplantı",
+        lines: [
+          "<strong>Şart:</strong> <strong>50+ çalışan</strong> ve <strong>6 aydan fazla</strong> süren sürekli işler",
+          "<strong>Toplantı Sıklığı:</strong> Çok Tehlikeli <strong>1 ay</strong> · Tehlikeli <strong>2 ay</strong> · Az Tehlikeli <strong>3 ay</strong>"
+        ]
+      },
+      {
+        k: "5. Sağlık Dosyası Gizliliği",
+        lines: [
+          "İYH gözetiminde gizli saklanır; <strong>işveren ve İGU tıbbi tanıyı göremez</strong>",
+          "İşçi başka işyerine geçerse yeni işyerine <strong>onaylı örneği</strong> gönderilir"
+        ]
+      },
+      {
+        k: "6. Risk Değerlendirmesi Ekibi",
+        lines: [
+          "İşveren/vekili + İGU + İYH + Çalışan Temsilcisi + Destek Elemanı + Birim çalışanları (<strong>hepsi birlikte</strong> yer alır)"
+        ]
+      },
+      {
+        k: "7. KKD Kuralları",
+        lines: [
+          "Toplu korunma her zaman önceliklidir; KKD <strong>en son çaredir</strong>",
+          "<strong>CE işaretli</strong> olmalı ve çalışana <strong>ÜCRETSİZ</strong> verilmelidir"
+        ]
+      },
+      {
+        k: "8. Tam Zamanlı İYH + DSP İstisnası",
+        lines: [
+          "Çok tehlikeli sınıfta <strong>750+ çalışanda</strong> Tam Zamanlı İYH zorunlu olduğu için <strong>DSP çalıştırma zorunluluğu ortadan kalkar</strong>",
+          "10–749 çalışan arasında çalışan sayısına göre 10 / 15 / 20 dk DSP zorunludur"
+        ]
+      },
+      {
+        k: "9. Gebe Çalışan & Gece Raporu",
+        lines: [
+          "Gebe çalışan gebeliği bildirdiği andan doğum sonrası <strong>1 yıl</strong> boyunca gece çalıştırılamaz",
+          "Çalışanın sağlık durumuna göre hafif işte çalıştırılması işyeri hekimi/hekim raporuyla sağlanır"
+        ]
+      },
+      {
+        k: "10. Etik & Bağımsızlık (ICOH)",
+        lines: [
+          "İYH <strong>tam mesleki bağımsızlığa</strong> sahiptir; işveren talebiyle tıbbi sırrı açıklayamaz",
+          "Çalışan sağlığını her zaman ticari çıkarın üzerinde tutar"
+        ]
+      }
     ]
   }
 ];
@@ -6339,7 +6703,7 @@ function toggleLastHourBlock(id) {
 }
 
 function renderLastHour() {
-  const cats = ["Tümü", "2026 Güncel", "Sayılar & Süreler", "Toksikoloji & Antidot", "Klinik & Hastalık", "Son Tuzaklar"];
+  const cats = ["Tümü", "2026 Güncel", "Sıralı Sınıflamalar", "Sayılar & Süreler", "Toksikoloji & Antidot", "Klinik & Hastalık", "Son Tuzaklar"];
   const list = LAST_HOUR_BLOCKS.filter(b => STATE.lastHourCat === "Tümü" || b.cat === STATE.lastHourCat);
   const doneCount = STATE.lastHourDone.length;
   const pct = Math.round((doneCount / LAST_HOUR_BLOCKS.length) * 100);
@@ -6353,11 +6717,11 @@ function renderLastHour() {
           <div class="max-w-3xl space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
               <span class="badge-crit px-2 py-0.5 rounded text-[11px] font-bold">⏱️ SON 60 DAKİKA · ALTIN TEKRAR</span>
-              <span class="badge-ok px-2 py-0.5 rounded text-[11px] font-bold">6 BLOK · ~53 DK TOPLAM OKUMA</span>
+              <span class="badge-ok px-2 py-0.5 rounded text-[11px] font-bold">7 BLOK · ALT ALTA MADDE MADDE</span>
             </div>
             <h2 class="text-lg sm:text-xl font-bold text-[var(--foreground)]">Sınavdan 1 Saat Önce — Salt Ezber &amp; Mutlaka Bakılacaklar</h2>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Sınav kapısında veya son 1 saatte uzun konu anlatımı okumak yerine sadece <strong>doğrudan şık eleten rakamları, 2026 güncellemelerini, antidotları, formülleri ve klasik tuzakları</strong> buradan tarayın.
+              Tüm ayrımlar tek bakışta görünsün diye her başlık <strong>alt alta madde madde</strong> düzenlendi. Sıralı sınıflamalar, 2026 güncellemeleri, sayılar, antidotlar, formüller ve klasik tuzaklar tek ekranda.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -6398,11 +6762,18 @@ function renderLastHour() {
                   ${isDone ? '✅ Okundu' : '○ Okudum İşaretle'}
                 </button>
               </div>
-              <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
                 ${b.items.map(it => `
-                  <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-xs leading-relaxed">
-                    <div class="font-bold text-[var(--foreground)] mb-0.5">${it.k}</div>
-                    <div class="text-[var(--muted-foreground)]">${it.v}</div>
+                  <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 py-3 text-xs leading-relaxed">
+                    <div class="font-bold text-[var(--foreground)] pb-1.5 mb-2 border-b border-[var(--border)]">${it.k}</div>
+                    <ul class="space-y-1.5 text-[var(--muted-foreground)]">
+                      ${(it.lines || [it.v]).map(ln => `
+                        <li class="flex items-start gap-2">
+                          <span class="text-[var(--primary)] font-bold shrink-0">•</span>
+                          <span>${ln}</span>
+                        </li>
+                      `).join("")}
+                    </ul>
                   </div>
                 `).join("")}
               </div>
